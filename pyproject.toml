@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abi-selector-extract"
+version = "0.1.0"
+description = "Extract function selectors and event topics from an ABI JSON file"
+authors = [{ name = "Ethan Takahashi" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+abiextract = "abiextract.__main__:main"
+
+[tool.setuptools]
+packages = ["abiextract"]
