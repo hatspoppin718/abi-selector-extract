@@ -6,7 +6,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from abiextract.__main__ import main
-from abiextract.abi import AbiError, canonical_type, event_topics, function_selectors
+from abiextract.abi import AbiError, canonical_type, event_topics, function_selectors, signature
 from abiextract.keccak import keccak256
 
 TRANSFER_ABI = [
@@ -47,6 +47,17 @@ class SignatureTest(unittest.TestCase):
     def test_nested_tuple(self):
         parameter = {"type": "tuple[]", "components": [{"type": "uint256"}, {"type": "address"}]}
         self.assertEqual(canonical_type(parameter), "(uint256,address)[]")
+
+    def test_tuple_inside_function(self):
+        entry = {
+            "type": "function",
+            "name": "fill",
+            "inputs": [
+                {"type": "tuple", "components": [{"type": "uint256"}, {"type": "address"}]},
+                {"type": "bytes32"},
+            ],
+        }
+        self.assertEqual(signature(entry), "fill((uint256,address),bytes32)")
 
     def test_missing_type_raises(self):
         with self.assertRaises(AbiError):
